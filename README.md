@@ -18,8 +18,24 @@ Plain JavaScript. No build step.
 | `filings.json` | what each flagged filing reported, with a link to it |
 | `prices.json` | how each stock and an S&P 500 fund moved over the next 20 trading days |
 | `lines.json` | the line in a filing that explains a gap in its balance sheet |
+| `tools/audit/` | the scripts that read and check the filings |
 
 A filing is flagged when its balance sheet totals differ by more than rounding, or when it reports a profit while operations used more than 1% of assets in cash.
+
+## Check filings yourself
+
+`tools/audit/review.mjs` finds each company’s newest filing and pulls out the numbers and notes. An AI model reviews them, and the script checks every number and quote against the filing. The part that runs this on OpenToken’s own servers isn’t here.
+
+```sh
+npm install htmlparser2@10 domutils@3
+export SEC_USER_AGENT="Your Name you@example.com"   # the SEC asks who is calling
+echo '{"seen":[],"limit":3}' > input.json
+node tools/audit/review.mjs prepare    # newest filings and the instructions for the model
+node tools/audit/review.mjs filings    # what the model reads
+node tools/audit/review.mjs verify     # checks the model’s reply, saved as answer.json
+```
+
+`market.mjs` turns saved price pages into `prices.json`, and `ownership.mjs` makes `lines.json`.
 
 ## Sources
 
