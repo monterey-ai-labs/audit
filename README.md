@@ -24,7 +24,7 @@ A filing is flagged when its balance sheet totals differ by more than rounding, 
 
 ## Check filings yourself
 
-`tools/audit/review.mjs` finds each company’s newest filing and pulls out the numbers and notes. An AI model reviews them, and the script checks every number and quote against the filing. The part that runs this on OpenToken’s own servers isn’t here.
+`tools/audit/review.mjs` finds each company’s newest filing and pulls out the numbers and notes. An AI model reviews them, and the script checks every number and quote against the filing. `runner.mjs` and `sandbox.mjs` are how OpenToken runs this on a schedule. They need its own server and database, so they won’t run from here.
 
 ```sh
 npm install htmlparser2@10 domutils@3
