@@ -1,0 +1,38 @@
+{
+ "0000766704-26-000046": {
+  "ticker": "WELL",
+  "sha": "0fd273cd943b91fb96090ec345209b55a48603a2a29016624e84156159ebb05e",
+  "amount": 237081000,
+  "anchor": "f-82"
+ },
+ "0001104659-26-120646": {
+  "ticker": "APH",
+  "sha": "94eece4075900baea28d1b3be426d4e023a003ffa68f721dc99244d9190f2921",
+  "amount": 9000000,
+  "anchor": "Tc_75iPuBm09E6dA9xn4U0XtA_35_3"
+ },
+ "0001628280-26-068079": {
+  "ticker": "LIN",
+  "sha": "883e024938fc6df98ba91a920bb858e982b814fc477370eda543a6ac275ed50c",
+  "amount": 10000000,
+  "anchor": "f-230"
+ },
+ "0000101829-26-000031": {
+  "ticker": "RTX",
+  "sha": "2360b5573178bf241837c36ffb652aa5e7db4315dd6cdf41bc94d5b854393de9",
+  "amount": 28000000,
+  "anchor": "f-209"
+ },
+ "0000731766-26-000266": {
+  "ticker": "UNH",
+  "sha": "7248311361d0836b30f1f68de4ce08bbd6e2ab0f1af661b5b4b170dfa0f7870d",
+  "amount": 1416000000,
+  "anchor": "f-80"
+ },
+ "0001628280-26-066775": {
+  "ticker": "TSLA",
+  "sha": "ecfe060eebeab19e97091f6141d2824569a1fad7a5ed2a469b74dab24107df5d",
+  "amount": 54000000,
+  "anchor": "f-78"
+ }
+}
