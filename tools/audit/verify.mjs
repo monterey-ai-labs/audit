@@ -17,6 +17,7 @@ const tagNames = {
   cash: ['NetCashProvidedByUsedInOperatingActivities', 'CashFlowsFromUsedInOperatingActivities'],
   ownership: [
     'RedeemableNoncontrollingInterestEquityCarryingAmount',
+    'RedeemableNoncontrollingInterestEquityRedemptionValue',
     'RedeemableNoncontrollingInterestEquityOtherFairValue',
     'TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests',
   ],
@@ -121,7 +122,7 @@ export function extract(filing, html) {
     if (tagNames.ownership.includes(tag)) {
       let row = e.parent
       while (row && row.name !== 'tr') row = row.parent
-      if (!row || !/redeemable noncontrolling interests?\b/i.test(row.children.map(clean).join(' ')))
+      if (!row || !/\bredeemable non[- ]?controlling interests?\b/i.test(row.children.map(clean).join(' ')))
         continue
       if (!/^[\w:.-]{1,160}$/.test(a.id || '')) continue
       anchor = a.id

@@ -84,7 +84,9 @@ export async function latest(issuer) {
 export async function factsOf(cik, fresh = false) {
   const url = sec('api/xbrl/companyfacts/' + cikKey(cik))
   const data = JSON.parse(await get(url, fresh))
-  if (data.cik !== cik || !data.facts) throw Error('Company facts identifier mismatch')
+  // EDGAR also returns zero-padded strings for some issuers.
+  if (!/^\d{1,10}$/.test(String(data.cik)) || Number(data.cik) !== cik || !data.facts)
+    throw Error('Company facts identifier mismatch')
   return data.facts
 }
 // Pre-matched issuers are checked again against both name and registered

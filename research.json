@@ -1,0 +1,718 @@
+{
+ "0001477932-26-004301": {
+  "ticker": "OYCG",
+  "cik": 1994582,
+  "url": "https://www.sec.gov/Archives/edgar/data/1994582/000147793226004301/oyo_10q.htm",
+  "title": "Negative $26 in cash, but the note says zero",
+  "text": "Oyocar starts with $40,630 of cash and reports a $40,656 decrease. That leaves negative $26, which matches the balance sheet and cash flow statement. Note 3 says the bank balance was zero. The filing does not reconcile the $26 difference.",
+  "links": [
+   [
+    "Cash balance",
+    "fid_661"
+   ],
+   [
+    "Ending cash",
+    "fid_802"
+   ],
+   [
+    "Note 3",
+    "fid_160"
+   ]
+  ]
+ },
+ "0001213900-26-119647": {
+  "ticker": "PFSA",
+  "cik": 1859807,
+  "url": "https://www.sec.gov/Archives/edgar/data/1859807/000121390026119647/ea0310619-10q_profusa.htm",
+  "title": "Potential financing tagged as $8.4 million of cash",
+  "text": "The cash tag points to the amount Profusa might raise under a financing agreement, subject to conditions. The balance sheet and cash flow statement both report $339,000 of cash, within $394,000 of current assets.",
+  "links": [
+   [
+    "Financing terms",
+    "ixv-16248"
+   ],
+   [
+    "Balance sheet",
+    "ixv-15901"
+   ],
+   [
+    "Ending cash",
+    "ixv-16219"
+   ]
+  ]
+ },
+ "0001213900-26-122778": {
+  "ticker": "ALPX",
+  "cik": 2125551,
+  "url": "https://www.sec.gov/Archives/edgar/data/2125551/000121390026122778/ea0312421-10q_alpex.htm",
+  "title": "A June cash figure carries a September tag",
+  "text": "The cash note dates $754,952 to June 30, but the tag points to September 30. Alpex’s September balance sheet and cash flow statement both show $282,656 of cash, less than $749,437 of current assets. Shares subject to redemption account for the entire $116,070,637 balance gap.",
+  "links": [
+   [
+    "June note",
+    "ixv-4784"
+   ],
+   [
+    "September balance",
+    "ixv-4625"
+   ],
+   [
+    "Ending cash",
+    "ixv-4762"
+   ],
+   [
+    "Redeemable shares",
+    "ixv-4638"
+   ]
+  ]
+ },
+ "0001213900-26-119954": {
+  "ticker": "SNSC",
+  "cik": 2101240,
+  "url": "https://www.sec.gov/Archives/edgar/data/2101240/000121390026119954/ea0311015-20f_sunscout.htm",
+  "title": "SunScout’s printed totals differ by $1",
+  "text": "The filing shows $3,809,334 in assets. Liabilities of $3,914,083 less a $104,748 equity deficit give $3,809,335. The one-dollar difference could reflect rounding.",
+  "links": [
+   [
+    "Assets",
+    "ixv-18912"
+   ],
+   [
+    "Equity",
+    "ixv-18958"
+   ],
+   [
+    "Total",
+    "ixv-18960"
+   ]
+  ]
+ },
+ "0001493152-26-035511": {
+  "ticker": "RCT",
+  "cik": 2027360,
+  "url": "https://www.sec.gov/Archives/edgar/data/2027360/000149315226035511/form20-fa.htm",
+  "title": "A $1 difference in the amended annual report",
+  "text": "RedCloud’s amended filing shows assets of $12,654,032. Liabilities less the stockholders’ deficit total $12,654,033. The one-dollar difference could reflect rounding.",
+  "links": [
+   [
+    "Assets",
+    "Fact000107"
+   ],
+   [
+    "Liabilities",
+    "Fact000149"
+   ],
+   [
+    "Total",
+    "Fact000186"
+   ]
+  ]
+ },
+ "0001213900-26-094478": {
+  "cik": 1733861,
+  "url": "https://www.sec.gov/Archives/edgar/data/1733861/000121390026094478/ea0303560-10k_rest.htm",
+  "title": "The cash note disagrees with two statements",
+  "text": "Rest EZ’s cash note contains a misplaced comma and carries a tag for $8,563. Both the balance sheet and cash flow statement end at $3,856. The latter labels a $3,556 rise from $300 as a decrease. The filing does not resolve the conflicting descriptions.",
+  "links": [
+   [
+    "Cash note",
+    "fc_1446358830"
+   ],
+   [
+    "Balance sheet",
+    "ixv-5014"
+   ],
+   [
+    "Ending cash",
+    "ixv-5074"
+   ]
+  ]
+ },
+ "0001477932-26-007378": {
+  "ticker": "SUIC",
+  "cik": 1394108,
+  "url": "https://www.sec.gov/Archives/edgar/data/1394108/000147793226007378/suic_10q.htm",
+  "title": "Insurance limit tagged as cash",
+  "text": "The cash tag points to the $250,000 deposit insurance limit. SUIC actually lists $8,785 of cash within $20,701 of assets. The cash flow statement ends at the same $8,785.",
+  "links": [
+   [
+    "Insurance note",
+    "fid_01729"
+   ],
+   [
+    "Balance sheet",
+    "fid_01307"
+   ],
+   [
+    "Ending cash",
+    "fid_01484"
+   ]
+  ]
+ },
+ "0001213900-26-120584": {
+  "ticker": "SBIG",
+  "cik": 1801602,
+  "url": "https://www.sec.gov/Archives/edgar/data/1801602/000121390026120584/ea0312277-10q_sbighold.htm",
+  "title": "Tax liability tagged as cash",
+  "text": "The note assigns a cash tag to a $701,000 tax obligation. The balance sheet shows $73,000 in cash and $76,000 in assets. A separate $1.66 million gain on debt restructuring helped lift earnings even as operations used cash.",
+  "links": [
+   [
+    "Tax obligation",
+    "ixv-9228"
+   ],
+   [
+    "Cash balance",
+    "ixv-8965"
+   ],
+   [
+    "Restructuring gain",
+    "ixv-9024"
+   ]
+  ]
+ },
+ "0001654954-26-008927": {
+  "ticker": "VISM",
+  "cik": 1082733,
+  "url": "https://www.sec.gov/Archives/edgar/data/1082733/000165495426008927/vism_10k.htm",
+  "title": "Loan proceeds tagged as cash",
+  "text": "The $528,000 cash tag comes from a promissory note table and matches proceeds from borrowing. Visium ended the year with $22,212 in cash and $30,252 in assets. Its $856,102 profit included a $2.92 million gain from extinguishing debt.",
+  "links": [
+   [
+    "Note table",
+    "fid_5227"
+   ],
+   [
+    "Balance sheet",
+    "fid_3937"
+   ],
+   [
+    "Debt gain",
+    "fid_4982"
+   ]
+  ]
+ },
+ "0001493152-26-051528": {
+  "ticker": "FCHS",
+  "cik": 1416876,
+  "url": "https://www.sec.gov/Archives/edgar/data/1416876/000149315226051528/form10-q.htm",
+  "title": "The printed totals differ by $1",
+  "text": "First Choice lists $2,079,216 in assets and $2,079,217 on the other side. Subtracting the equity deficit from liabilities gives $2,079,215. The differences are small enough to warrant checking rounding first.",
+  "links": [
+   [
+    "Assets",
+    "Fact000063"
+   ],
+   [
+    "Liabilities",
+    "Fact000093"
+   ],
+   [
+    "Deficit",
+    "Fact000206"
+   ],
+   [
+    "Printed total",
+    "Fact000209"
+   ]
+  ]
+ },
+ "0001493152-26-051757": {
+  "ticker": "FABC",
+  "cik": 1086745,
+  "url": "https://www.sec.gov/Archives/edgar/data/1086745/000149315226051757/form10-q.htm",
+  "title": "The same $6.17 million appears twice",
+  "text": "The Series J balance appears again on the next line. Counting it once with Series I and K gives $16,775,981, the exact gap. The statement of equity also lists the three balances separately. Adding the repeated amount twice would overstate the total.",
+  "links": [
+   [
+    "Series J",
+    "Fact000186"
+   ],
+   [
+    "Next line",
+    "Fact000211"
+   ],
+   [
+    "Equity statement",
+    "Fact000892"
+   ]
+  ]
+ },
+ "0001683168-26-009059": {
+  "ticker": "ITOX",
+  "cik": 1290658,
+  "url": "https://www.sec.gov/Archives/edgar/data/1290658/000168316826009059/iiot_i10q-093026.htm",
+  "title": "Three preferred stock lines explain $1.27 million",
+  "text": "The balance sheet lists $699,600 of Series B, $68,400 of Series C and $500,400 of Series D preferred stock outside common equity. Those amounts bridge the full gap even though the company reports only $23,817 of assets.",
+  "links": [
+   [
+    "Series B",
+    "Fact000111"
+   ],
+   [
+    "Series C",
+    "Fact000135"
+   ],
+   [
+    "Series D",
+    "Fact000157"
+   ]
+  ]
+ },
+ "0001144879-26-000059": {
+  "ticker": "APLD",
+  "cik": 1144879,
+  "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+  "title": "One outside stake leaves $181.3 million to explain",
+  "text": "Applied Digital lists a $2.011 billion outside stake. Two preferred stock lines, $56.373 million for Series E-1 and $124.929 million for Series G, account for the rest of the $2.192 billion gap.",
+  "links": [
+   [
+    "Series E-1",
+    "f-107"
+   ],
+   [
+    "Series G",
+    "f-117"
+   ],
+   [
+    "Outside stake",
+    "f-119"
+   ],
+   [
+    "Total",
+    "f-145"
+   ]
+  ]
+ },
+ "0001341766-26-000062": {
+  "ticker": "CELH",
+  "cik": 1341766,
+  "url": "https://www.sec.gov/Archives/edgar/data/1341766/000134176626000062/celh-20260930.htm",
+  "title": "Two preferred stock balances explain $1.76 billion",
+  "text": "Celsius lists $852.355 million of Series A and $907.620 million of Series B preferred stock separately from equity. Their sum matches the $1,759,975,000 gap exactly.",
+  "links": [
+   [
+    "Series A",
+    "f-94"
+   ],
+   [
+    "Series B",
+    "f-102"
+   ]
+  ]
+ },
+ "0001193125-26-453535": {
+  "ticker": "SVRA",
+  "cik": 1160308,
+  "url": "https://www.sec.gov/Archives/edgar/data/1160308/000119312526453535/svra-20260930.htm",
+  "title": "A loss of $797,000 appeared as equity",
+  "text": "One tag in a note reflects accumulated other comprehensive loss. Savara’s balance sheet lists $107.85 million of equity. Adding $48.083 million of liabilities matches $155.933 million of assets.",
+  "links": [
+   [
+    "Note tag",
+    "F_24acfabe-a796-43f8-ab88-a5a98b81a5cf"
+   ],
+   [
+    "Equity",
+    "F_79b31c08-108a-4e23-a422-00ace99df634"
+   ],
+   [
+    "Total",
+    "F_b2265b44-e141-4953-80c8-1a1c50c0db18"
+   ]
+  ]
+ },
+ "0001193125-26-458564": {
+  "ticker": "ELDN",
+  "cik": 1404281,
+  "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526458564/eldn-20260930.htm",
+  "title": "Convertible preferred shares explain $39 million",
+  "text": "Eledon reports $2.151 million of Series X and $36.867 million of Series X1 preferred stock outside stockholders’ equity. Together they close the $39.018 million gap.",
+  "links": [
+   [
+    "Series X",
+    "F_ebec9418-10a4-4d81-bd28-8a6fbc34ad34"
+   ],
+   [
+    "Series X1",
+    "F_c5dca3b6-7de3-415d-92f2-a481056af2b8"
+   ],
+   [
+    "Total",
+    "F_c2263f78-d900-491b-b6d8-63769a3dd402"
+   ]
+  ]
+ },
+ "0001090872-26-000108": {
+  "ticker": "A",
+  "cik": 1090872,
+  "url": "https://www.sec.gov/Archives/edgar/data/1090872/000109087226000108/a-20261031.htm",
+  "title": "A loss tagged as total equity",
+  "text": "Agilent’s $176 million accumulated other comprehensive loss also carries a total equity tag in a note. The balance sheet shows $7.806 billion of equity. Add $6.547 billion of liabilities and the result matches $14.353 billion of assets exactly.",
+  "links": [
+   [
+    "Note tag",
+    "f-2367"
+   ],
+   [
+    "Accumulated loss",
+    "f-223"
+   ],
+   [
+    "Reported equity",
+    "f-225"
+   ]
+  ]
+ },
+ "0001654954-26-009861": {
+  "ticker": "CPWR",
+  "cik": 827099,
+  "url": "https://www.sec.gov/Archives/edgar/data/827099/000165495426009861/cpwr_10q.htm",
+  "title": "$56.3 million profit on $5,209 of assets",
+  "text": "Ocean Thermal Energy recorded a $60.03 million gain when a derivative liability changed value. The cash flow statement removes the gain. Operations used $440,148. A separate $1,722 preferred stock line closes the balance sheet gap.",
+  "links": [
+   [
+    "Derivative adjustment",
+    "fid_3815"
+   ],
+   [
+    "Total assets",
+    "fid_3420"
+   ],
+   [
+    "Series E stock",
+    "fid_4154"
+   ]
+  ]
+ },
+ "0001140361-26-041028": {
+  "ticker": "ABCP",
+  "cik": 20639,
+  "url": "https://www.sec.gov/Archives/edgar/data/20639/000114036126041028/ef20080523_10q.htm",
+  "title": "Two litigation funding agreements close a $9 million gap",
+  "text": "AmBase lists $7 million and $2 million of related-party litigation funding outside liabilities and stockholders’ equity. Adding both to $2.542 million of liabilities and an $11.436 million equity deficit gives exactly $106,000 of assets.",
+  "links": [
+   [
+    "First agreement",
+    "ixv-4393"
+   ],
+   [
+    "Second agreement",
+    "ixv-4395"
+   ],
+   [
+    "Total",
+    "ixv-4417"
+   ]
+  ]
+ },
+ "0001213900-26-120297": {
+  "ticker": "ACRG",
+  "cik": 773717,
+  "url": "https://www.sec.gov/Archives/edgar/data/773717/000121390026120297/ea0311708-10q_american.htm",
+  "title": "Preferred stock exceeds total assets",
+  "text": "American Clean Resources lists $10 million of Series A preferred stock between liabilities and the stockholders’ deficit. The deficit is $11,067,873. Including both lines with $4,991,213 of liabilities gives the reported $3,923,340 of assets.",
+  "links": [
+   [
+    "Preferred stock",
+    "ixv-5222"
+   ],
+   [
+    "Stockholders’ deficit",
+    "ixv-5238"
+   ],
+   [
+    "Total",
+    "ixv-5240"
+   ]
+  ]
+ },
+ "0000005513-26-000086": {
+  "ticker": "UNM",
+  "cik": 5513,
+  "url": "https://www.sec.gov/Archives/edgar/data/5513/000000551326000086/unm-20260930.htm",
+  "title": "A $1.22 billion loss appeared as total equity",
+  "text": "The equity tag in a note points to Unum’s accumulated other comprehensive loss. Its balance sheet reports $10.7616 billion of stockholders’ equity. Adding $50.5454 billion in liabilities gives $61.307 billion of assets.",
+  "links": [
+   [
+    "Note tag",
+    "f-2234"
+   ],
+   [
+    "Reported equity",
+    "f-115"
+   ],
+   [
+    "Total",
+    "f-117"
+   ]
+  ]
+ },
+ "0000880641-26-000031": {
+  "ticker": "EFSI",
+  "cik": 880641,
+  "url": "https://www.sec.gov/Archives/edgar/data/880641/000088064126000031/efsi-20260930.htm",
+  "title": "A loss appeared in the equity field",
+  "text": "The negative $8.234 million figure matches accumulated other comprehensive loss. The bank reports $195.287 million of shareholders’ equity. Using that figure closes the $203.521 million gap.",
+  "links": [
+   [
+    "Note tag",
+    "F_aafed67c-a950-4ac2-86fc-89bd4460b322"
+   ],
+   [
+    "Loss",
+    "F_a21dec14-faef-4067-815d-bd5f435cf9bb"
+   ],
+   [
+    "Equity",
+    "F_8782561b-3561-4f5c-a9dd-16a5954c9818"
+   ]
+  ]
+ },
+ "0001193125-26-445403": {
+  "ticker": "KODK",
+  "cik": 31235,
+  "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312526445403/kodk-20260930.htm",
+  "title": "A $76 million preferred stock line closes the gap",
+  "text": "Kodak reports redeemable convertible preferred stock separately. Its $76 million carrying value plus $809 million of liabilities and $654 million of shareholders’ equity equals $1.539 billion of assets.",
+  "links": [
+   [
+    "Preferred stock",
+    "F_3cdc6db9-50b3-4799-9c80-8f68830084b9"
+   ],
+   [
+    "Total",
+    "F_1b522e20-e1f8-4881-adf3-3cff25d927ee"
+   ]
+  ]
+ },
+ "0000202058-26-000087": {
+  "ticker": "LHX",
+  "cik": 202058,
+  "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000087/hrs-20261002.htm",
+  "title": "Two values for the same preferred stock",
+  "text": "L3Harris lists subsidiary preferred stock at $987 million, the full gap. The same row gives a higher $1.422 billion redemption amount. Using that figure instead would overstate the balance by $435 million.",
+  "links": [
+   [
+    "Balance sheet",
+    "f-160"
+   ],
+   [
+    "Ending balance",
+    "f-377"
+   ]
+  ]
+ },
+ "0001193125-26-450556": {
+  "ticker": "ASTH",
+  "cik": 1083446,
+  "url": "https://www.sec.gov/Archives/edgar/data/1083446/000119312526450556/asth-20260930.htm",
+  "title": "A negative outside stake explains $236.8 million",
+  "text": "Astrana Health shows a negative $236.801 million interest in Allied Physicians between liabilities and equity. It reduces the total to $2.343432 billion, equal to reported assets.",
+  "links": [
+   [
+    "Outside stake",
+    "F_fe6f3a11-dd50-4912-8d5e-35903e3b6c1c"
+   ],
+   [
+    "Total",
+    "F_96720bea-80bf-4c10-9c2a-2fa6c738a978"
+   ]
+  ]
+ },
+ "0001628280-26-071073": {
+  "ticker": "ARDT",
+  "cik": 1756655,
+  "url": "https://www.sec.gov/Archives/edgar/data/1756655/000162828026071073/ardt-20260930.htm",
+  "title": "A negative $7.33 million ownership line",
+  "text": "Ardent Health lists redeemable noncontrolling interests of negative $7.326 million outside permanent equity. Subtracting that amount from liabilities plus equity brings the total back to $5.353019 billion.",
+  "links": [
+   [
+    "Outside stake",
+    "f-203"
+   ],
+   [
+    "Equity",
+    "f-235"
+   ],
+   [
+    "Total",
+    "f-237"
+   ]
+  ]
+ },
+ "0000008858-26-000123": {
+  "ticker": "AVT",
+  "cik": 8858,
+  "url": "https://www.sec.gov/Archives/edgar/data/8858/000000885826000123/avt-20261003x10q.htm",
+  "title": "Inventory absorbed $2.12 billion",
+  "text": "Avnet tied up $2.12 billion in inventory and $893 million in receivables. Higher supplier balances offset $1.81 billion of that. Operating cash use rose from $145 million a year earlier to $842 million.",
+  "links": [
+   [
+    "Inventory",
+    "Tc_0bVPx2g6VkqqBGn5MZOmWA_16_3"
+   ],
+   [
+    "Receivables",
+    "Tc_lAz2vQCvwEuH2D67-P5hBg_15_3"
+   ],
+   [
+    "Payables",
+    "Tc_2uF42sSZvUave5lSTovUdw_17_3"
+   ]
+  ]
+ },
+ "0000093751-26-000600": {
+  "ticker": "STT",
+  "cik": 93751,
+  "url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000600/stt-20260930.htm",
+  "title": "Collateral deposits used $12.33 billion",
+  "text": "State Street’s cash flow statement shows a $12.33 billion outflow from collateral deposits, up from $1.92 billion a year earlier. Foreign exchange derivatives also swung from a $4.13 billion positive adjustment to a $4.88 billion negative one.",
+  "links": [
+   [
+    "Collateral",
+    "f-524"
+   ],
+   [
+    "Derivatives",
+    "f-526"
+   ]
+  ]
+ },
+ "0001628280-26-071218": {
+  "ticker": "MAT",
+  "cik": 63276,
+  "url": "https://www.sec.gov/Archives/edgar/data/63276/000162828026071218/mat-20260930.htm",
+  "title": "A noncash gain lifted profit",
+  "text": "Mattel deducted a $148 million gain on revaluing an existing stake when calculating cash flow. Receivables and inventory absorbed another $601 million combined. The same two items used $664 million a year earlier.",
+  "links": [
+   [
+    "Revaluation",
+    "f-245"
+   ],
+   [
+    "Receivables",
+    "f-247"
+   ],
+   [
+    "Inventory",
+    "f-249"
+   ]
+  ]
+ },
+ "0000103379-26-000135": {
+  "ticker": "VFC",
+  "cik": 103379,
+  "url": "https://www.sec.gov/Archives/edgar/data/103379/000010337926000135/vfc-20260926.htm",
+  "title": "VF built inventory before peak sales",
+  "text": "Inventory and receivables absorbed $1.08 billion. A rise in accounts payable offset $474 million. VF describes a seasonal buildup ahead of peak sales. Operating cash use fell from $372 million to $214 million year over year.",
+  "links": [
+   [
+    "Inventories",
+    "f-292"
+   ],
+   [
+    "Payables",
+    "f-294"
+   ],
+   [
+    "Operating cash",
+    "f-304"
+   ]
+  ]
+ },
+ "0001104659-26-122523": {
+  "ticker": "MOD",
+  "cik": 67347,
+  "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926122523/mod-20260930x10q.htm",
+  "title": "Data center demand tied up cash",
+  "text": "The company, then called Modine, attributed the inventory buildup to growing demand. Inventory absorbed $194.5 million and receivables another $68.4 million. Payables offset $111.9 million.",
+  "links": [
+   [
+    "Inventories",
+    "Tc_IYZYwkVZYEGRbXE1SexxEQ_13_3"
+   ],
+   [
+    "Receivables",
+    "Tc_l3oFAMqaQ0-kG7GI0D8BWg_12_3"
+   ],
+   [
+    "Payables",
+    "Tc_YpgGdR9lhEqn-2W8H7pq6A_14_3"
+   ]
+  ]
+ },
+ "0001628280-26-069523": {
+  "ticker": "JPM",
+  "cik": 19617,
+  "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+  "title": "Trading positions drove the outflow",
+  "text": "JPMorgan used $292.54 billion for trading assets and gained $88.83 billion from trading liabilities. Together they account for $203.71 billion of net cash use. Sales and repayments of loans held for sale slightly exceeded purchases and originations.",
+  "links": [
+   [
+    "Trading assets",
+    "f-451"
+   ],
+   [
+    "Trading liabilities",
+    "f-459"
+   ],
+   [
+    "Loans held for sale",
+    "f-447"
+   ]
+  ]
+ },
+ "0000895421-26-000293": {
+  "ticker": "MS",
+  "cik": 895421,
+  "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000293/ms-20260930.htm",
+  "title": "Trading and resale agreements used cash",
+  "text": "Morgan Stanley used $40.69 billion for trading positions after netting trading liabilities. Securities bought under agreements to resell used another $50.55 billion. Higher customer and other payables offset nearly $50 billion.",
+  "links": [
+   [
+    "Trading positions",
+    "f-469"
+   ],
+   [
+    "Resale agreements",
+    "f-479"
+   ],
+   [
+    "Payables",
+    "f-477"
+   ]
+  ]
+ },
+ "0001213900-26-074427": {
+  "cik": 1514443,
+  "url": "https://www.sec.gov/Archives/edgar/data/1514443/000121390026074427/ea0296543-10q_ameriguard.htm",
+  "title": "The two sides differ by $1",
+  "text": "AmeriGuard reports $7,872,861 of assets. Its liabilities less the equity deficit total $7,872,862. The difference is one dollar, small enough to check rounding first.",
+  "links": [
+   [
+    "Assets",
+    "ixv-3666"
+   ],
+   [
+    "Reported total",
+    "ixv-3700"
+   ]
+  ]
+ },
+ "0001753926-26-000426": {
+  "cik": 1590695,
+  "url": "https://www.sec.gov/Archives/edgar/data/1590695/000175392626000426/tlcc-20241231.htm",
+  "title": "A difference of one reporting unit",
+  "text": "Twinlab reports in thousands of dollars. Assets total $6.023 million and liabilities net of the equity deficit total $6.024 million. The $1,000 difference is one unit at that precision.",
+  "links": [
+   [
+    "Assets",
+    "Tag100"
+   ],
+   [
+    "Reported total",
+    "Tag103"
+   ]
+  ]
+ }
+}
