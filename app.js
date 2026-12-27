@@ -3,11 +3,14 @@
 import { Fragment, h, render } from 'preact'
 import { useId, useState } from 'preact/hooks'
 import { ArrowUpRight, Check, ChevronDown, X } from './icons.js'
-const [filings, prices, lines] = await Promise.all(
-  ['filings', 'prices', 'lines'].map((f) => fetch('./' + f + '.json').then((r) => r.json())),
-)
+import { day, num, shortValue, sourceLink } from './format.js'
+import { Scanner, ResearchNote } from './scan.js'
 
-const num = (n) => n.toLocaleString('en-US')
+const [filings, prices, lines, scan, research] = await Promise.all(
+  ['filings', 'prices', 'lines', 'scan', 'research'].map((f) =>
+    fetch('./' + f + '.json').then((r) => r.json()),
+  ),
+)
 
 function ownershipMatch(row) {
   const prior = lines[row.accession]
@@ -68,6 +71,16 @@ const names = {
   JPM: 'JPMorgan',
   MS: 'Morgan Stanley',
   UNH: 'UnitedHealth',
+  SPGI: 'S&P Global',
+  BNY: 'BNY',
+  ICE: 'ICE',
+  MMM: '3M',
+  BLK: 'BlackRock',
+  BX: 'Blackstone',
+  UBER: 'Uber',
+  VFC: 'VF',
+  STT: 'State Street',
+  MOD: 'Modexus',
 }
 
 const nameOf = ({ ticker, row }) =>
@@ -223,7 +236,7 @@ function Sources({ matches }) {
       num(matches.length),
       ' ',
       matches.length === 1 ? 'filing' : 'filings',
-      ' after the prices were known. We kept all original flags in the test, even when we later explained a gap. The next test is to flag new companies before we know how their stocks perform.',
+      ' in this selection. The original eight and twelve additional examples are historical and include explained gaps. This small sample cannot show whether flags predict returns across the full scan.',
     ),
   )
 }
@@ -242,14 +255,14 @@ function reason({ row }) {
   )
 }
 
-function MarketStudy({ matches, Evidence: Evidence2 }) {
-  const [ticker, choose] = useState(null)
+function MarketStudy({ matches, initialTicker }) {
+  const [ticker, choose] = useState(initialTicker)
   const [cursor, inspect] = useState(null)
   const [proof, show] = useState(false)
   const picked = matches.find((m) => m.ticker === ticker)
   const result = picked || comparison(matches)
   const d = cursor ?? 20
-  const name = picked ? nameOf(picked) : 'Flagged stocks'
+  const name = picked ? nameOf(picked) : 'Selected stocks'
   const spread = dollars(result.stock[20]) - dollars(result.market[20])
   const explained = matches.filter((m) => ownershipMatch(m.row)).length
   const sorted = [...matches].sort((a, b) => b.stock[20] - a.stock[20])
@@ -283,7 +296,9 @@ function MarketStudy({ matches, Evidence: Evidence2 }) {
             ? reason(picked)
             : 'What $1,000 became, split across ' +
                 num(matches.length) +
-                ' companies with unusual numbers in their filings.',
+                ' historical examples. ' +
+                num(result.lagged) +
+                ' trailed the S&P 500 fund over 20 trading days.',
         ),
       ),
       picked &&
@@ -336,8 +351,9 @@ function MarketStudy({ matches, Evidence: Evidence2 }) {
         null,
         picked
           ? start(picked.dates[0]) + ' – ' + start(picked.dates[20]) + ' · 20 trading days'
-          : (explained ? num(explained) + ' of ' + num(matches.length) + ' flags later explained. ' : '') +
-              'Past filings only.',
+          : (explained
+              ? num(explained) + ' of ' + num(matches.length) + ' had gaps explained by outside stakes. '
+              : '') + 'Past filings only.',
       ),
       picked &&
         h(
@@ -352,7 +368,7 @@ function MarketStudy({ matches, Evidence: Evidence2 }) {
       h(
         'div',
         { class: 'studyProof' },
-        h(Evidence2, { row: picked.row }),
+        h(Evidence, { row: picked.row }),
         h(
           'p',
           { class: 'studySource' },
@@ -367,44 +383,6 @@ function MarketStudy({ matches, Evidence: Evidence2 }) {
           ),
         ),
       ),
-  )
-}
-
-const day = (d) =>
-  d
-    ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : ''
-
-function sourceLink(link, anchor, registry = false) {
-  try {
-    const url = new URL(link)
-    if (
-      url.protocol !== 'https:' ||
-      !(
-        registry
-          ? /(^|\.)company-information\.service\.gov\.uk$|(^|\.)companieshouse\.gov\.uk$/
-          : /(^|\.)sec\.gov$/
-      ).test(url.hostname)
-    )
-      return
-    if (anchor) url.hash = anchor
-    return url.href
-  } catch {
-    return
-  }
-}
-
-const shortValue = (n, currency) => {
-  if (!Number.isFinite(n)) return 'Not reported'
-  const prefix = currency === 'USD' ? '$' : currency ? currency + ' ' : ''
-  return (
-    (n < 0 ? '−' : '') +
-    prefix +
-    Math.abs(n).toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 })
   )
 }
 
@@ -431,7 +409,9 @@ function Evidence({ row: r }) {
           h(ArrowUpRight, { size: 14 }),
         ),
     ),
-    r.followup &&
+    research[r.accession] && h(ResearchNote, { note: research[r.accession] }),
+    !research[r.accession] &&
+      r.followup &&
       types.includes('Cash outflow') &&
       h(
         'p',
@@ -548,24 +528,78 @@ function Evidence({ row: r }) {
   )
 }
 
+const priced = matchesFor(filings)
+const originals = new Set(['WELL', 'APH', 'LIN', 'MS', 'RTX', 'UNH', 'TSLA', 'JPM'])
+const groups = {
+  All: priced,
+  Original: priced.filter((m) => originals.has(m.ticker)),
+  Added: priced.filter((m) => !originals.has(m.ticker)),
+}
+const reviewed = new Map(filings.map((row) => [row.accession, { ...row, ownership: ownershipMatch(row) }]))
+
 function Page() {
   const [help, show] = useState(false)
-  const matches = matchesFor(filings)
+  const [returns, setReturns] = useState(false)
+  const [group, select] = useState('All')
+  const [initialTicker, pick] = useState(null)
+  const matches = groups[group]
+  function openChart(ticker) {
+    select('All')
+    pick(ticker)
+    setReturns(true)
+    window.scrollTo(0, 0)
+  }
   return h(
     'section',
     { class: 'auditBox filingStudy', 'aria-label': 'Filing research and stock performance' },
-    h(MarketStudy, { matches, Evidence }),
     h(
       'div',
-      { class: 'studyFoot' },
+      { class: 'studyNav' },
       h(
-        'button',
-        { 'aria-expanded': help, onClick: () => show(!help) },
-        'How it works ',
-        h(ChevronDown, { size: 14 }),
+        'div',
+        { class: 'switch', role: 'group', 'aria-label': 'View' },
+        h('button', { 'aria-pressed': !returns, onClick: () => setReturns(false) }, 'Filing scan'),
+        h('button', { 'aria-pressed': returns, onClick: () => setReturns(true) }, '20-day returns'),
       ),
+      h('time', { dateTime: scan.asOf }, day(scan.asOf)),
     ),
-    help && h(Sources, { matches }),
+    h('div', { hidden: returns }, h(Scanner, { scan, research, reviewed, openChart })),
+    returns &&
+      h(
+        Fragment,
+        null,
+        h(
+          'div',
+          { class: 'groups', role: 'group', 'aria-label': 'Price sample' },
+          Object.entries(groups).map(([label, groupRows]) =>
+            h(
+              'button',
+              {
+                'aria-pressed': label === group,
+                onClick: () => {
+                  select(label)
+                  pick(null)
+                },
+              },
+              label,
+              ' ',
+              groupRows.length,
+            ),
+          ),
+        ),
+        h(MarketStudy, { key: group + initialTicker, matches, initialTicker }),
+        h(
+          'div',
+          { class: 'studyFoot' },
+          h(
+            'button',
+            { 'aria-expanded': help, onClick: () => show(!help) },
+            'How it works ',
+            h(ChevronDown, { size: 14 }),
+          ),
+        ),
+        help && h(Sources, { matches }),
+      ),
   )
 }
 render(h(Page, null), document.querySelector('main'))
