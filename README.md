@@ -22,6 +22,33 @@ One issuer can trigger multiple checks. The scan uses the latest period with ass
 
 The original eight stocks remain available alongside twelve more examples. The additions include eight reconciled ownership gaps and four profit/cash divergences. The chart uses the first close after filing as day zero, followed by 20 trading days. Each stock must have an adjusted close on every matching SPY date. Returns are equally weighted. The chart covers a selected historical sample with known outcomes, including resolved flags. It cannot establish how all flagged issuers perform.
 
+## Did the flags help a trade?
+
+[Open the trade test](https://opentoken-projects.vercel.app/audit/#trade-test) to compare buying or shorting flagged stocks, with or without a hedge, against SPY. The new sample excludes the 20 stocks already on the chart. The selected examples are available separately.
+
+We used the [SEC exchange directory](https://www.sec.gov/files/company_tickers_exchange.json) at the scan date. Each company's first symbol must be on the NYSE or Nasdaq, with one to four letters or five ending in A or B. The snapshot must contain a USD 10-Q or 10-K filed from October 15 to November 24, 2026, the range covered by our [SPY history](https://stockanalysis.com/etf/spy/history/) through December 24. That left 757 candidates outside the chart. We excluded 20 instruments that Stock Analysis classified as exchange-traded funds and 246 without complete stock histories. Of the 491 remaining stocks, 308 passed the default trading screen.
+
+Shorting all 308 stocks returned an average 2.61% over 20 trading days, below the 3.13% for shorting SPY over the same windows. The [repeat outflow group](https://opentoken-projects.vercel.app/audit/?flag=repeat#trade-test) stood out among the default filters. Shorting those 35 stocks averaged 7.12% versus 2.92% for shorting SPY. Shorting for 10 trading days returned 7.02% on average, with a worst loss of 11.98% versus 18.63% for 20 days. Both holds had 26 profitable shorts. Those numbers include the assumed trading cost and exclude stock borrowing fees.
+
+This subgroup was picked after comparing outcomes. It needs a fresh test. The nine October filings in that group did slightly worse on average as 20-day shorts than shorting SPY. The other 26 filed in November.
+
+The main test enters at the first trading close after filing and holds for 20 trading days. The 5- and 10-day views use the same companies. Every stock must have adjusted closing prices on all 21 SPY dates, including entry. The default screen requires a filing-day close of at least $5 and close times volume of at least $1 million. Remove that filter to see how sensitive results are to thinly traded stocks.
+
+- Each trade has equal weight. The default cost is 0.20% of the initial amount for entering and exiting combined. The passive SPY comparison is gross. A short reverses the adjusted return before costs. Each hedge puts half the amount in the stock and half in the opposite position in SPY. The selected cost applies to both halves.
+- For each qualifying stock we take the unflagged issuer closest in total assets with the same filing date and form, within half to twice its size. The comparison needs liabilities, equity, earnings and operating cash flow. Ties go to the lower CIK. The issuer can be reused. If the chosen stock fails the price or trading screen, we omit that pair. The comparison does not control for industry.
+- These are average results per filing. Dates overlap, so the returns cannot be compounded into an account balance. Listings and filings are from a later snapshot. Delistings, missing prices, share availability, borrowing costs, margin calls and taxes can change the result. Comparing several filters in one filing season can easily produce a lucky winner.
+
+To repeat the calculation with Node 24, install the dependencies under **Check individual filings**. Save matching [Stock Analysis](https://stockanalysis.com/) history tables in a local folder, starting with `spy.html`. Use the same SEC directory as the scan. The first two commands list the stock symbols needed at each stage. Save each history as a lowercase ticker followed by `.html` before proceeding. An empty file records a confirmed unavailable table. Missing files and invalid columns stop the import.
+
+```sh
+node tools/audit/trades.mjs .local/events .local/tickers.json symbols
+node tools/audit/trades.mjs .local/events .local/tickers.json peers
+node tools/audit/trades.mjs .local/events .local/tickers.json build
+node --test tools/audit/trades.test.mjs
+```
+
+The historical tables roll forward. The checked-in `trades.json` stores the dated windows, exclusions and derived returns needed by the page. Rebuild it together with the filing snapshot.
+
 ## Run locally
 
 The site is static. Run `python3 -m http.server` and open [localhost:8000](http://localhost:8000). See [AGENTS.md](AGENTS.md) for publishing.
@@ -32,7 +59,9 @@ The site is static. Run `python3 -m http.server` and open [localhost:8000](http:
 | `research.json` | Findings keyed by accession with direct links to the filing lines |
 | `filings.json`, `lines.json` | Verified chart filings, notes and ownership amounts |
 | `prices.json` | Stock and SPY returns calculated from [Stock Analysis](https://stockanalysis.com) adjusted closes |
+| `trades.json` | Historical returns, matching SPY windows and unflagged comparisons |
 | `app.js`, `scan.js`, `format.js` | Chart, search and display helpers |
+| `trades.js`, `trade-math.js` | Trade test controls and calculations |
 
 ## Refresh the scan
 

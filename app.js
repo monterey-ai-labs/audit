@@ -1,13 +1,14 @@
 // filings.json is what the filings reported, prices.json is how each stock and an S&P 500 fund did over the next 20 trading days,
 // and lines.json is where a filing explains a gap in its balance sheet. h() makes an element: h(tag, attributes, ...children).
 import { Fragment, h, render } from 'preact'
-import { useId, useState } from 'preact/hooks'
+import { useEffect, useId, useState } from 'preact/hooks'
 import { ArrowUpRight, Check, ChevronDown, X } from './icons.js'
 import { day, num, shortValue, sourceLink } from './format.js'
 import { Scanner, ResearchNote } from './scan.js'
+import { TradeTest } from './trades.js'
 
-const [filings, prices, lines, scan, research] = await Promise.all(
-  ['filings', 'prices', 'lines', 'scan', 'research'].map((f) =>
+const [filings, prices, lines, scan, research, trades] = await Promise.all(
+  ['filings', 'prices', 'lines', 'scan', 'research', 'trades'].map((f) =>
     fetch('./' + f + '.json').then((r) => r.json()),
   ),
 )
@@ -35,7 +36,7 @@ function matchesFor(rows) {
     if (!row.followup || !p || p.ticker !== row.ticker || p.filed !== row.filed || seen.has(row.ticker))
       continue
     seen.add(row.ticker)
-    matches.push({ row, ...p })
+    matches.push({ row, accession: row.accession, ...p })
   }
   return matches
 }
@@ -536,17 +537,31 @@ const groups = {
   Added: priced.filter((m) => !originals.has(m.ticker)),
 }
 const reviewed = new Map(filings.map((row) => [row.accession, { ...row, ownership: ownershipMatch(row) }]))
+const views = { scan: 'Filing scan', returns: '20-day returns', 'trade-test': 'Trade test' }
+const activeView = () => {
+  const key = location.hash.slice(1)
+  return Object.hasOwn(views, key) ? key : 'scan'
+}
 
 function Page() {
   const [help, show] = useState(false)
-  const [returns, setReturns] = useState(false)
+  const [view, change] = useState(activeView)
+  useEffect(() => {
+    const sync = () => change(activeView())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
   const [group, select] = useState('All')
   const [initialTicker, pick] = useState(null)
   const matches = groups[group]
+  function navigate(key) {
+    change(key)
+    location.hash = key
+  }
   function openChart(ticker) {
     select('All')
     pick(ticker)
-    setReturns(true)
+    navigate('returns')
     window.scrollTo(0, 0)
   }
   return h(
@@ -558,13 +573,15 @@ function Page() {
       h(
         'div',
         { class: 'switch', role: 'group', 'aria-label': 'View' },
-        h('button', { 'aria-pressed': !returns, onClick: () => setReturns(false) }, 'Filing scan'),
-        h('button', { 'aria-pressed': returns, onClick: () => setReturns(true) }, '20-day returns'),
+        Object.entries(views).map(([key, label]) =>
+          h('button', { 'aria-pressed': view === key, onClick: () => navigate(key) }, label),
+        ),
       ),
       h('time', { dateTime: scan.asOf }, day(scan.asOf)),
     ),
-    h('div', { hidden: returns }, h(Scanner, { scan, research, reviewed, openChart })),
-    returns &&
+    h('div', { hidden: view !== 'scan' }, h(Scanner, { scan, research, reviewed, openChart })),
+    view === 'trade-test' && h(TradeTest, { study: trades, companies: scan.companies, examples: priced }),
+    view === 'returns' &&
       h(
         Fragment,
         null,

@@ -11,7 +11,7 @@ export const priceSource = (ticker) =>
   ticker.toLowerCase() +
   '/history/'
 
-export function closes(html, ticker) {
+export function history(html, ticker) {
   const document = parseDocument(html)
   const title = findAll((e) => e.name === 'title', document.children)
     .map(textContent)
@@ -22,15 +22,24 @@ export function closes(html, ticker) {
     tr.children.filter((el) => ['th', 'td'].includes(el.name)).map((el) => textContent(el).trim()),
   )
   if (rows[0]?.[0] !== 'Date' || rows[0][5] !== 'Adj. Close') throw Error('Missing adjusted close')
+  const canonical = findAll((e) => e.name === 'link' && e.attribs.rel === 'canonical', document.children)[0]
+    ?.attribs.href
+  const fund = canonical?.includes('/etf/') ?? false
   const prices = new Map()
-  for (const [date, , , , , price] of rows.slice(1).reverse()) {
+  const trading = new Map()
+  const number = (s) => Number(s?.replaceAll(',', ''))
+  for (const [date, , , , close, price, , volume] of rows.slice(1).reverse()) {
     const day = new Date(date + ' UTC').toISOString().slice(0, 10)
-    const value = Number(price.replaceAll(',', ''))
+    const value = number(price)
     if (!Number.isFinite(value) || value <= 0 || prices.has(day)) throw Error('Check price on ' + day)
     prices.set(day, value)
+    if (rows[0][4] === 'Close' && rows[0][7] === 'Volume')
+      trading.set(day, { close: number(close), volume: number(volume) })
   }
-  return prices
+  return { prices, trading, fund }
 }
+
+export const closes = (html, ticker) => history(html, ticker).prices
 
 export function windowFor(market, stock, filed) {
   const calendar = [...market.keys()].sort()
@@ -53,8 +62,7 @@ if (import.meta.main) {
     closes(readFileSync(join(directory, ticker.toLowerCase() + '.html'), 'utf8'), ticker)
   const market = read('SPY')
   for (const { ticker, accession, filed } of filings) {
-    if (!/^[A-Z][A-Z.-]{0,9}$/.test(ticker) || !/^\d{10}-\d{2}-\d{6}$/.test(accession))
-      continue
+    if (!/^[A-Z][A-Z.-]{0,9}$/.test(ticker) || !/^\d{10}-\d{2}-\d{6}$/.test(accession)) continue
     if (!existsSync(join(directory, ticker.toLowerCase() + '.html'))) {
       console.warn('Missing', priceSource(ticker))
       continue
